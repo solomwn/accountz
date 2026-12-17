@@ -124,7 +124,7 @@ function SourceDialog({
               id="source-name"
               className={premiumInputClass}
               value={name}
-              placeholder="e.g. CYTA"
+              placeholder="e.g. Main Job"
               onChange={(e) => setName(e.target.value)}
               required
             />
@@ -429,7 +429,7 @@ export function IncomeSourcesView({
             <TableEmptyState
               icon={Wallet}
               message="No income sources yet."
-              description='Add one for each income you want to follow, e.g. "CYTA" and "HTE".'
+              description='Add one for each income you want to follow, e.g. "Main Job" and "Side Job".'
             />
           </CardContent>
         </Card>
