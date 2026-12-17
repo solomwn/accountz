@@ -84,6 +84,7 @@ psql "$DATABASE_URL" -f scheduled-bills-init.sql
 psql "$DATABASE_URL" -f scheduled-bills-account-init.sql
 psql "$DATABASE_URL" -f account-types-init.sql
 psql "$DATABASE_URL" -f loan-details-init.sql
+psql "$DATABASE_URL" -f income-sources-init.sql
 ```
 
 Use your SQL client equivalently if `psql` is unavailable.

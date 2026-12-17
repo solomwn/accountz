@@ -10,6 +10,7 @@ import {
   Receipt,
   Tags,
   Target,
+  Wallet,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ const navItems = [
   { href: "/categories", label: "Categories", icon: Tags },
   { href: "/budgets", label: "Budgets", icon: PiggyBank },
   { href: "/reports", label: "Reports", icon: BarChart3 },
+  { href: "/income-sources", label: "Income Sources", icon: Wallet },
   { href: "#", label: "Goals", icon: Target },
 ];
 

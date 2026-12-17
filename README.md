@@ -59,6 +59,7 @@ psql "$DATABASE_URL" -f scheduled-bills-init.sql
 psql "$DATABASE_URL" -f scheduled-bills-account-init.sql
 psql "$DATABASE_URL" -f account-types-init.sql
 psql "$DATABASE_URL" -f loan-details-init.sql
+psql "$DATABASE_URL" -f income-sources-init.sql
 ```
 
 4. Start the development server (port **3001**, from `package.json`):
@@ -157,7 +158,7 @@ This creates `dist/accountz_<version>_amd64.deb`. Bump `"version"` in `package.j
 Install it on any Zorin OS 18 / Ubuntu 24.04 machine:
 
 ```bash
-sudo apt install ./accountz_0.2.0_amd64.deb
+sudo apt install ./accountz_0.3.0_amd64.deb
 ```
 
 The package:

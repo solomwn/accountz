@@ -38,12 +38,12 @@ ln -s /var/lib/accountz/cache "$APP/.next/cache"
 # SQL schema, in the order it must be applied
 for f in init accounts-init budget-init categories-init category-groups-init \
          transfers-init scheduled-bills-init scheduled-bills-account-init account-types-init \
-         loan-details-init; do
+         loan-details-init income-sources-init; do
   cp "$f.sql" "$APP/sql/$f.sql"
 done
 printf '%s\n' init accounts-init budget-init categories-init category-groups-init \
   transfers-init scheduled-bills-init scheduled-bills-account-init account-types-init \
-  loan-details-init > "$APP/sql/ORDER"
+  loan-details-init income-sources-init > "$APP/sql/ORDER"
 
 install -Dm755 "$DEB_SRC/accountz" "$STAGE/usr/bin/accountz"
 install -Dm644 "$DEB_SRC/accountz.service" "$STAGE/lib/systemd/system/accountz.service"
