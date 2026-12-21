@@ -40,3 +40,6 @@ next-env.d.ts
 
 # .deb build output
 /dist/
+
+# Backups made from the app (developer setup)
+/backups/

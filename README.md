@@ -158,7 +158,7 @@ This creates `dist/accountz_<version>_amd64.deb`. Bump `"version"` in `package.j
 Install it on any Zorin OS 18 / Ubuntu 24.04 machine:
 
 ```bash
-sudo apt install ./accountz_0.3.1_amd64.deb
+sudo apt install ./accountz_0.4.0_amd64.deb
 ```
 
 The package:
@@ -171,6 +171,8 @@ The package:
 
 Upgrade: install the newer `.deb` the same way; data is kept.
 Uninstall: `sudo apt remove accountz` (data is kept). `sudo apt purge accountz` also removes the config; the database itself is never deleted automatically.
+
+Backup & restore: use the **Backup** page in the app (Download Backup / Restore from File). Copies are kept in `/var/lib/accountz/backups` (last 20); a safety copy is saved before every restore.
 
 Service commands: `systemctl status accountz`, `sudo systemctl restart accountz`, `journalctl -u accountz`.
 

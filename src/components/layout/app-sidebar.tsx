@@ -11,6 +11,7 @@ import {
   Tags,
   Target,
   Wallet,
+  DatabaseBackup,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,7 @@ const navItems = [
   { href: "/budgets", label: "Budgets", icon: PiggyBank },
   { href: "/reports", label: "Reports", icon: BarChart3 },
   { href: "/income-sources", label: "Income Sources", icon: Wallet },
+  { href: "/backup", label: "Backup", icon: DatabaseBackup },
   { href: "#", label: "Goals", icon: Target },
 ];
 

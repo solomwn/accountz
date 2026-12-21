@@ -4,8 +4,18 @@ export type AccountType = "asset" | "liability";
 
 const VALID_ACCOUNT_TYPES = new Set<AccountType>(["asset", "liability"]);
 
-const columnExistenceCache = new Map<string, boolean>();
-let accountTypeSupportCache: boolean | null = null;
+// Shared by every part of the server (pages, actions, API routes) and
+// cleared after a backup restore, which can change the schema.
+const schemaCache = ((globalThis as { __accountzSchemaCache?: {
+  columns: Map<string, boolean>;
+  accountType: boolean | null;
+} }).__accountzSchemaCache ??= { columns: new Map(), accountType: null });
+const columnExistenceCache = schemaCache.columns;
+
+export function clearSchemaCache() {
+  schemaCache.columns.clear();
+  schemaCache.accountType = null;
+}
 
 export function normalizeAccountType(value: unknown): AccountType {
   if (typeof value === "string") {
@@ -43,15 +53,15 @@ export async function hasColumn(
 }
 
 export async function supportsAccountType(): Promise<boolean> {
-  if (accountTypeSupportCache !== null) {
-    return accountTypeSupportCache;
+  if (schemaCache.accountType !== null) {
+    return schemaCache.accountType;
   }
 
-  accountTypeSupportCache = await hasColumn("accounts", "account_type");
-  if (!accountTypeSupportCache) {
+  schemaCache.accountType = await hasColumn("accounts", "account_type");
+  if (!schemaCache.accountType) {
     console.info(
       "[schema-compat] accounts.account_type is unavailable; using legacy account schema defaults."
     );
   }
-  return accountTypeSupportCache;
+  return schemaCache.accountType;
 }
