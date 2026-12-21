@@ -158,7 +158,7 @@ This creates `dist/accountz_<version>_amd64.deb`. Bump `"version"` in `package.j
 Install it on any Zorin OS 18 / Ubuntu 24.04 machine:
 
 ```bash
-sudo apt install ./accountz_0.4.0_amd64.deb
+sudo apt install ./accountz_0.4.1_amd64.deb
 ```
 
 The package:
